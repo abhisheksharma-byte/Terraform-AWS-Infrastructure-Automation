@@ -37,3 +37,11 @@ jobs:
             --region ap-south-1 \
             --query "Vpcs[].VpcId" \
             --output table
+
+      - name: Test S3 bucket read permissions
+        run: |
+          aws s3api get-bucket-location \
+            --bucket terraform-aws-automation-abhishek-2026
+
+          aws s3api get-bucket-versioning \
+            --bucket terraform-aws-automation-abhishek-2026
