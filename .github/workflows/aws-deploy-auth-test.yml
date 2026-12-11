@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   verify-deployment-role:
-    name: Verify Deployment Role
+    name: Verify Deployment Role Permissions
     runs-on: ubuntu-latest
     environment: production
 
@@ -23,3 +23,17 @@ jobs:
 
       - name: Verify AWS identity
         run: aws sts get-caller-identity
+
+      - name: Test EC2 read permissions
+        run: |
+          aws ec2 describe-instances \
+            --region ap-south-1 \
+            --query "Reservations[].Instances[].InstanceId" \
+            --output table
+
+      - name: Test VPC read permissions
+        run: |
+          aws ec2 describe-vpcs \
+            --region ap-south-1 \
+            --query "Vpcs[].VpcId" \
+            --output table
