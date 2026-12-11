@@ -38,7 +38,7 @@ jobs:
         run: terraform plan -input=false -no-color -out=tfplan
 
       - name: Upload Terraform Plan
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: production-terraform-plan
           path: tfplan
