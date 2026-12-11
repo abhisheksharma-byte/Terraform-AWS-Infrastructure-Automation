@@ -1,8 +1,4 @@
 
-# -----------------------------------------
-# EC2 INSTANCE
-# -----------------------------------------
-
 resource "aws_instance" "terraform_ec2" {
   ami                    = var.ami_id
   instance_type          = var.instance_type
@@ -18,6 +14,12 @@ resource "aws_instance" "terraform_ec2" {
 
   tags = {
     Name        = "terraform-managed-ec2"
+    Environment = var.environment
+    ManagedBy   = "Terraform"
+  }
+
+  volume_tags = {
+    Name        = "terraform-managed-ec2-root-volume"
     Environment = var.environment
     ManagedBy   = "Terraform"
   }
