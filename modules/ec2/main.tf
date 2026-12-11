@@ -18,9 +18,6 @@ resource "aws_instance" "terraform_ec2" {
     ManagedBy   = "Terraform"
   }
 
-  volume_tags = {
-    Name        = "terraform-managed-ec2-root-volume"
-    Environment = var.environment
-    ManagedBy   = "Terraform"
-  }
+
+
 }

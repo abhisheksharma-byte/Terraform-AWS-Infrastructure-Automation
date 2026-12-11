@@ -23,3 +23,8 @@ override.tf.json
 # Terraform CLI configuration
 .terraformrc
 terraform.rc
+
+# Local AWS IAM policy files and backups
+github-actions-terraform-deploy-policy*.json
+github-actions-terraform-deploy-trust-policy.json
+github-actions-terraform-state-policy.json
